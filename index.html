@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>НИКИ // ТОС — Universal Vibe Hub</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--bg-main)]/80 border-b border-[var(--border)] px-6 py-4 flex justify-between items-center transition-colors duration-500">
+        <div class="font-display text-xl tracking-wider text-[var(--text-main)]">
+            НИКИ<span class="text-[var(--accent)]">//</span>ТОС
+        </div>
+        
+        <div class="flex items-center gap-6">
+            <button id="nav-fav" onclick="toggleDrawer('favorites-drawer')" class="relative p-2 text-[var(--text-main)] hover:text-[var(--accent)] transition-colors cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                </svg>
+                <span id="fav-count" class="absolute -top-0.5 -right-1.5 bg-[var(--accent)] text-white text-[10px] font-bold px-1.5 rounded-full transition-all duration-300">0</span>
+            </button>
+
+            <button id="nav-cart" onclick="toggleDrawer('cart-drawer')" class="relative p-2 text-[var(--text-main)] hover:text-[var(--accent)] transition-colors cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                </svg>
+                <span id="cart-count" class="absolute -top-0.5 -right-1.5 bg-[var(--accent)] text-white text-[10px] font-bold px-1.5 rounded-full transition-all duration-300">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="relative h-[65vh] w-full flex items-center justify-center overflow-hidden border-b border-[var(--border)]">
+        <canvas id="fluid-canvas" class="absolute inset-0 w-full h-full z-0"></canvas>
+        
+        <div class="relative z-10 text-center select-none max-w-2xl px-4">
+            <div class="floating-sneaker w-64 h-36 mx-auto mb-6 relative flex items-center justify-center pointer-events-none">
+                <div class="blur-sneaker-silhouette"></div>
+            </div>
+            
+            <h1 class="font-display text-3xl md:text-5xl tracking-tighter mb-3 uppercase pointer-events-none">
+                Создай <span id="vibe-trigger" class="accent-text cursor-pointer pointer-events-auto">свой</span> вайб
+            </h1>
+            
+            <p class="text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)] max-w-md mx-auto leading-relaxed pointer-events-none font-semibold">
+                Твой ритм. Твой цвет. Твой выбор.
+            </p>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        
+        <aside class="lg:sticky lg:top-24 h-fit p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl transition-colors duration-500">
+            <h3 class="font-display text-sm tracking-wider uppercase mb-8 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[var(--accent)] transition-colors duration-500"></span> Фильтры
+            </h3>
+
+            <div class="mb-10">
+                <label class="text-[10px] uppercase tracking-widest text-[var(--text-muted)] block mb-5">Выбери категорию</label>
+                <div class="grid grid-cols-4 gap-3 text-center">
+                    
+                    <div onclick="selectCategory('all', this)" class="story-wrapper active cursor-pointer">
+                        <svg class="curved-text-svg" viewBox="0 0 100 100">
+                            <path id="textPath-all" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+                            <text><textPath href="#textPath-all" startOffset="50%" text-anchor="middle">ПОКАЗАТЬ ВСЕ</textPath></text>
+                        </svg>
+                        <div class="story-circle aspect-square w-full rounded-full flex items-center justify-center p-3">
+                            <svg class="icon-svg w-full h-full" viewBox="0 0 24 24" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25A2.25 2.25 0 0 1 13.5 8V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25A2.25 2.25 0 0 1 13.5 18v-2.25Z" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div onclick="selectCategory('classic', this)" class="story-wrapper cursor-pointer">
+                        <svg class="curved-text-svg" viewBox="0 0 100 100">
+                            <path id="textPath-classic" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+                            <text><textPath href="#textPath-classic" startOffset="50%" text-anchor="middle">КЛАССИКА</textPath></text>
+                        </svg>
+                        <div class="story-circle aspect-square w-full rounded-full flex items-center justify-center p-3">
+                            <svg class="icon-svg w-full h-full" viewBox="0 0 24 24" stroke-width="1.3">
+                                <path d="M2.5 15.5C4.5 15.5 5.5 14.5 7.5 12.5C9.5 10.5 12 10.5 15 11.5C17.5 12.2 19 13 20.5 14C21.5 14.8 21.5 16 19.5 16.5H5.5C3.5 16.5 2.5 16.5 2.5 15.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M7.5 12.5L11.5 8C12.5 6.5 14 6.5 15 8L16.5 11" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M18.5 12.5C19.5 12.5 20.5 13 21 14" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div onclick="selectCategory('daily', this)" class="story-wrapper cursor-pointer">
+                        <svg class="curved-text-svg" viewBox="0 0 100 100">
+                            <path id="textPath-daily" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+                            <text><textPath href="#textPath-daily" startOffset="50%" text-anchor="middle">НА БУДНИ</textPath></text>
+                        </svg>
+                        <div class="story-circle aspect-square w-full rounded-full flex items-center justify-center p-3">
+                            <svg class="icon-svg w-full h-full" viewBox="0 0 24 24" stroke-width="1.3">
+                                <path d="M3 15.5C5 15.5 7 14.5 9 13C11 11.5 14 11.5 17 12.5C19 13.2 20.5 14 20.5 15.5C20.5 16.5 19 17 15.5 17H5.5C3.5 17 3 16.5 3 15.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 13L12 9.5C13 8.5 14.5 8.5 15.5 9.5L17 12.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div onclick="selectCategory('news', this)" class="story-wrapper cursor-pointer">
+                        <svg class="curved-text-svg" viewBox="0 0 100 100">
+                            <path id="textPath-news" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+                            <text><textPath href="#textPath-news" startOffset="50%" text-anchor="middle">НОВИНКИ</textPath></text>
+                        </svg>
+                        <div class="story-circle aspect-square w-full rounded-full flex items-center justify-center p-3">
+                            <svg class="icon-svg w-full h-full" viewBox="0 0 24 24" stroke-width="1.3">
+                                <path d="M4 17.5V8.5C4 7.5 5 7 6 7H9C9.5 7 10 7.5 10 8V11L15 12.5C18 13.2 20 14 20 15.5C20 17 18.5 18 15 18H6C4.5 18 4 17.5 4 17.5Z" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M4 10.5H7.5M4 13.5H7.5" stroke-linecap="round"/>
+                                <path d="M5 18L7.5 15.5M11 18L13 15.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <hr class="border-[var(--border)] mb-5 transition-colors duration-500">
+
+            <div class="mb-6">
+                <label class="text-xs uppercase tracking-wider text-[var(--text-muted)] block mb-3">Бренд</label>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-3 text-sm cursor-pointer group">
+                        <input type="checkbox" name="brand" value="Nike" class="accent-[var(--accent)]">
+                        <span class="group-hover:text-[var(--accent)] transition-colors">Nike</span>
+                    </label>
+                    <label class="flex items-center gap-3 text-sm cursor-pointer group">
+                        <input type="checkbox" name="brand" value="Jordan" class="accent-[var(--accent)]">
+                        <span class="group-hover:text-[var(--accent)] transition-colors">Jordan</span>
+                    </label>
+                    <label class="flex items-center gap-3 text-sm cursor-pointer group">
+                        <input type="checkbox" name="brand" value="Adidas" class="accent-[var(--accent)]">
+                        <span class="group-hover:text-[var(--accent)] transition-colors">Adidas</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <label class="text-xs uppercase tracking-wider text-[var(--text-muted)] block mb-3">Размер (EU)</label>
+                <div class="grid grid-cols-5 gap-2" id="size-filter-grid"></div>
+            </div>
+
+            <button onclick="applyFilters()" class="w-full bg-[var(--accent)] text-white font-display text-xs tracking-widest py-3 uppercase rounded hover:opacity-90 transition-opacity cursor-pointer transition-colors duration-500">
+                Применить
+            </button>
+        </aside>
+
+        <section class="lg:col-span-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="catalog-grid"></div>
+            <div id="scroll-loader" class="w-full text-center py-12 text-xs uppercase tracking-widest text-[var(--text-muted)]">
+                Загрузка новых пар при скролле...
+            </div>
+        </section>
+    </main>
+
+    <div id="favorites-drawer" class="fixed top-0 left-0 w-full sm:w-96 h-full z-50 bg-[var(--bg-card)] border-r border-[var(--border)] translate-x-[-100%] transition-transform duration-300 ease-in-out p-6 shadow-2xl flex flex-col justify-between transition-colors duration-500">
+        <div>
+            <div class="flex justify-between items-center mb-8 border-b border-[var(--border)] pb-4">
+                <h3 class="font-display text-sm tracking-wider uppercase">Избранное</h3>
+                <button onclick="toggleDrawer('favorites-drawer')" class="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--accent)] cursor-pointer">Закрыть</button>
+            </div>
+            <div id="favorites-items" class="space-y-4 overflow-y-auto max-h-[75vh]"></div>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="fixed top-0 right-0 w-full sm:w-96 h-full z-50 bg-[var(--bg-card)] border-l border-[var(--border)] translate-x-[100%] transition-transform duration-300 ease-in-out p-6 shadow-2xl flex flex-col justify-between transition-colors duration-500">
+        <div>
+            <div class="flex justify-between items-center mb-8 border-b border-[var(--border)] pb-4">
+                <h3 class="font-display text-sm tracking-wider uppercase">Корзина</h3>
+                <button onclick="toggleDrawer('cart-drawer')" class="text-xs uppercase tracking-widest text-[var(--text-muted)] hover:text-[var(--accent)] cursor-pointer">Закрыть</button>
+            </div>
+            <div id="cart-items" class="space-y-4 overflow-y-auto max-h-[60vh]"></div>
+        </div>
+        <div class="border-t border-[var(--border)] pt-4 mt-auto">
+            <div class="flex justify-between font-display text-xs uppercase tracking-wider mb-4">
+                <span>Итого:</span>
+                <span id="cart-total-price">0 ₽</span>
+            </div>
+            <button class="w-full bg-[var(--accent)] text-white font-display text-xs tracking-widest py-4 uppercase rounded hover:opacity-90 transition-opacity cursor-pointer transition-colors duration-500">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
